@@ -1,11 +1,14 @@
-Useful code snippets that are handy while developing SongDrive.
+Useful code snippets that come in handy while developing SongDrive.
 
-## Add field to all childs of given reference
-`setlistsRef.on('child_added', function(snapshot) {`
-    `snapshot.ref.update({ creator: '8DfoOAcEpCWh5gsVGmyzDXVAsZV2' })`
-`})`
+## Add field to all setlists
+```
+setlistsRef.on('child_added', function(snapshot) {
+    snapshot.ref.update({ newfield: '' })
+})
+```
 
 ## Update all songs at once
+```
 songsRef.once('value', function(snapshot) {
   for (var id in snapshot.val()) {
     var content = snapshot.val()[id].content
@@ -26,3 +29,4 @@ songsRef.once('value', function(snapshot) {
     songsRef.child(id).update(newSong)
   }
 })
+```
