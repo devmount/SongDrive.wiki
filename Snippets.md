@@ -30,3 +30,11 @@ songsRef.once('value', function(snapshot) {
   }
 })
 ```
+
+## Add a new user
+```
+usersRef.child('previouslygeneratedauthkey').set({
+  name: 'Name',
+  email: 'mail@example.com'
+});
+```
